@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🍳 Recipe Management System</h1>
+            <p>Discover and manage delicious recipes</p>
+        </header>
+
+        <!-- Search & Filter Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search by recipe title...">
+                <button onclick="searchRecipes()" class="btn btn-primary">Search</button>
+                <button onclick="getAllRecipes()" class="btn btn-secondary">Show All</button>
+            </div>
+
+            <div class="filter-container">
+                <input type="text" id="cuisineFilter" placeholder="Filter by cuisine...">
+                <input type="number" id="ratingFilter" placeholder="Min rating (0-5)" min="0" max="5" step="0.1">
+                <input type="number" id="timeFilter" placeholder="Max time (minutes)" min="0">
+                <button onclick="applyFilters()" class="btn btn-primary">Apply Filters</button>
+                <button onclick="clearFilters()" class="btn btn-secondary">Clear Filters</button>
+            </div>
+        </div>
+
+        <!-- Recipe List Section -->
+        <div class="recipes-section">
+            <div id="loadingSpinner" class="spinner"></div>
+            <div id="recipesList" class="recipes-grid"></div>
+        </div>
+    </div>
+
+    <!-- Recipe Modal -->
+    <div id="recipeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="recipeDetail"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
